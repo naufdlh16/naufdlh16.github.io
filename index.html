@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naufal Fadilah — Application Support Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121212;
+    --surface: #1a1a1a;
+    --surface-2: #232323;
+    --border: #3a3a3a;
+    --text: #f2f2f2;
+    --text-muted: #a8a8a8;
+    --text-faint: #707070;
+    --teal: #ffffff;
+    --teal-dim: rgba(255,255,255,0.12);
+    --amber: #d6d6d6;
+    --amber-dim: rgba(255,255,255,0.08);
+    --radius: 10px;
+    --sidebar-w: 268px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- Shell / Sidebar ---------- */
+  .shell{ display:flex; align-items:flex-start; }
+
+  .sidebar{
+    width:var(--sidebar-w);
+    flex-shrink:0;
+    position:sticky;
+    top:0;
+    height:100vh;
+    border-right:1px solid var(--border);
+    background:var(--surface);
+    display:flex;
+    flex-direction:column;
+    padding:26px 22px;
+  }
+  .sb-brand{ margin-bottom:34px; }
+  .sb-brand .dot{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--teal); margin-right:8px;
+    box-shadow:0 0 0 3px var(--teal-dim);
+  }
+  .sb-brand .name{ font-family:var(--display); font-weight:700; font-size:16px; }
+  .sb-brand .loc{ font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-top:6px; letter-spacing:0.04em; }
+
+  .sb-nav{ display:flex; flex-direction:column; gap:2px; margin-bottom:auto; }
+  .sb-nav a{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:13px; letter-spacing:0.02em;
+    color:var(--text-muted);
+    text-decoration:none;
+    padding:11px 12px;
+    border-radius:8px;
+    transition:color .15s ease, background .15s ease;
+  }
+  .sb-nav a .idx{ color:var(--text-faint); font-size:11px; }
+  .sb-nav a:hover{ color:var(--text); background:var(--surface-2); }
+  .sb-nav a.active{ color:var(--teal); background:var(--teal-dim); }
+  .sb-nav a.active .idx{ color:var(--teal); }
+
+  .sb-foot{ margin-top:22px; padding-top:16px; border-top:1px solid var(--border); }
+  .sb-status{ font-family:var(--mono); font-size:11px; color:var(--text-faint); display:flex; align-items:center; gap:6px; margin-bottom:12px; }
+  .sb-status .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); }
+  .sb-links{ display:flex; flex-direction:column; gap:8px; }
+  .sb-links a{ font-family:var(--mono); font-size:12px; color:var(--text-muted); text-decoration:none; }
+  .sb-links a:hover{ color:var(--teal); }
+
+  .menu-toggle{ display:none; }
+
+  /* ---------- Main / content ---------- */
+  main{ flex:1; min-width:0; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 40px; }
+
+  section{ padding:44px 0; border-top:1px solid var(--border); }
+  section:first-of-type{ border-top:none; }
+
+  /* ---------- Tab pages ---------- */
+  .page{ display:none; border-top:none !important; padding:64px 0 40px; }
+  .page.active{ display:block; }
+  footer.page{ padding:64px 0 60px; }
+
+  .sec-label{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    letter-spacing:0.08em; margin:0 0 6px;
+  }
+  .sec-title{ font-family:var(--display); font-size:26px; font-weight:600; margin:0 0 28px; }
+
+  .page-block{ padding:64px 0 24px; }
+  .page-eyebrow{ font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.12em; margin:0 0 14px; }
+  .page-title{ font-family:var(--display); font-size:clamp(30px, 5vw, 44px); font-weight:700; margin:0 0 8px; letter-spacing:-0.01em; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:64px 0 20px; }
+  .hero-top{ display:flex; align-items:flex-start; gap:28px; flex-wrap:wrap; margin-bottom:20px; }
+  .hero-photo{
+    width:132px; height:132px; border-radius:50%; flex-shrink:0;
+    overflow:hidden; border:3px solid var(--surface-2);
+    box-shadow:0 0 0 3px var(--teal-dim);
+  }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+  .hero-eyebrow{ font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.12em; margin:0 0 14px; }
+  .hero h1{ font-family:var(--display); font-size:clamp(34px, 6vw, 54px); font-weight:700; margin:0 0 8px; letter-spacing:-0.01em; }
+  .hero .role{ font-family:var(--mono); font-size:15px; color:var(--text-muted); margin:0 0 22px; }
+
+  .role-badges{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; }
+  .role-badges span{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em;
+    color:var(--text-muted); border:1px solid var(--border); background:var(--surface-2);
+    padding:7px 13px; border-radius:7px;
+  }
+  .role-badges span.lead{ color:var(--teal); border-color:rgba(255,255,255,0.35); }
+  .hero p.lede{ max-width:640px; font-size:16px; color:var(--text-muted); margin:0 0 32px; }
+
+  .stat-strip{ display:flex; flex-wrap:wrap; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--surface-2); }
+  .stat{ flex:1 1 140px; padding:16px 18px; border-right:1px solid var(--border); }
+  .stat:last-child{ border-right:none; }
+  .stat .val{ font-family:var(--mono); font-size:20px; font-weight:600; color:var(--text); }
+  .stat .lbl{ font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px; }
+
+  .hero-cta{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .btn{ font-family:var(--mono); font-size:13px; text-decoration:none; padding:11px 18px; border-radius:8px; border:1px solid var(--border); color:var(--text); transition:border-color .15s ease, background .15s ease; display:inline-block; background:transparent; appearance:none; -webkit-appearance:none; cursor:pointer; margin:0; line-height:1.4; }
+  button.btn{ font:inherit; font-family:var(--mono); }
+  .btn.primary{ background:var(--teal-dim); border-color:rgba(255,255,255,0.35); color:var(--teal); }
+  .btn:hover{ border-color:var(--teal); }
+
+  /* ---------- Ticket cards (experience) ---------- */
+  .ticket{ display:flex; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface-2); margin-bottom:16px; overflow:hidden; }
+  .ticket .bar{ width:4px; flex-shrink:0; background:var(--teal); }
+  .ticket.muted .bar{ background:var(--text-faint); }
+  .ticket-body{ padding:20px 22px; flex:1; }
+  .ticket-head{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px; }
+  .ticket-id{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+  .badge{ font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:100px; letter-spacing:0.04em; }
+  .badge.current{ background:var(--amber-dim); color:var(--amber); }
+  .badge.resolved{ background:var(--teal-dim); color:var(--teal); }
+  .badge.closed{ background:rgba(86,105,124,0.18); color:var(--text-muted); }
+
+  .ticket h3{ font-family:var(--display); font-size:19px; margin:0 0 2px; }
+  .ticket .company{ font-size:13px; color:var(--text-muted); margin:0 0 14px; }
+  .ticket ul{ margin:0; padding-left:18px; color:var(--text-muted); font-size:14.5px; }
+  .ticket ul li{ margin-bottom:7px; }
+  .ticket ul li:last-child{ margin-bottom:0; }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+  .tag{ font-family:var(--mono); font-size:11px; color:var(--text-muted); border:1px solid var(--border); padding:3px 8px; border-radius:6px; }
+
+  .ticket-compact{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface-2); padding:14px 18px; margin-bottom:10px; }
+  .ticket-compact .left{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .ticket-compact .role{ font-weight:600; font-size:14.5px; }
+  .ticket-compact .company{ color:var(--text-muted); font-size:13px; }
+  .ticket-compact .period{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  /* ---------- Competency clusters ---------- */
+  .cluster-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+  .cluster{ border:1px solid var(--border); border-radius:var(--radius); background:var(--surface-2); padding:18px 20px; }
+  .cluster .cat{ font-family:var(--mono); font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 10px; }
+  .cluster .items{ font-size:13.5px; color:var(--text-muted); line-height:1.7; }
+
+  /* ---------- Tools grid ---------- */
+  .tools-grid{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tool-pill{ font-family:var(--mono); font-size:12.5px; border:1px solid var(--border); background:var(--surface-2); padding:7px 13px; border-radius:100px; color:var(--text-muted); }
+
+  /* ---------- Project callout ---------- */
+  .project-card{ border:1px solid var(--border); border-radius:var(--radius); background:var(--surface-2); padding:22px 24px; margin-bottom:16px; cursor:pointer; transition:border-color .15s ease; }
+  .project-card:hover{ border-color:var(--teal); }
+  .project-card .cat{ font-family:var(--mono); font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 8px; }
+  .project-card h3{ font-family:var(--display); font-size:19px; margin:0 0 8px; }
+  .project-card p{ color:var(--text-muted); font-size:14.5px; margin:0 0 16px; }
+  .project-card .tag-row{ margin-top:0; margin-bottom:16px; }
+  .project-card .card-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .project-card .card-actions .btn{ position:relative; z-index:2; }
+  .detail-hint{ font-family:var(--mono); font-size:11.5px; color:var(--text-faint); margin-top:14px; }
+
+  /* ---------- Project detail modal ---------- */
+  .modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72);
+    z-index:100; padding:40px 20px; overflow-y:auto;
+  }
+  .modal-overlay.open{ display:block; }
+  .modal-box{
+    max-width:720px; margin:0 auto; background:var(--surface);
+    border:1px solid var(--border); border-radius:14px; padding:34px 36px 38px;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute; top:20px; right:20px; width:34px; height:34px; border-radius:8px;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+    font-family:var(--mono); font-size:16px; cursor:pointer; line-height:1;
+  }
+  .modal-close:hover{ border-color:var(--teal); }
+  .modal-cat{ font-family:var(--mono); font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 10px; }
+  .modal-title{ font-family:var(--display); font-size:26px; font-weight:700; margin:0 0 16px; padding-right:40px; }
+  .modal-desc{ color:var(--text-muted); font-size:14.5px; margin:0 0 20px; white-space:pre-line; }
+  .modal-box .tag-row{ margin-bottom:22px; }
+  .shots-label{ font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.06em; margin:0 0 10px; text-transform:uppercase; }
+  .shots-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:12px; margin-bottom:22px; }
+  .shots-grid img{ width:100%; border-radius:8px; border:1px solid var(--border); display:block; cursor:zoom-in; transition:border-color .15s ease; }
+  .shots-grid img:hover{ border-color:var(--teal); }
+  .shots-empty{ border:1px dashed var(--border); border-radius:10px; padding:26px; text-align:center; color:var(--text-faint); font-size:13px; font-family:var(--mono); margin-bottom:22px; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:200; align-items:center; justify-content:center; padding:40px; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:90vw; max-height:82vh; border-radius:8px; border:1px solid var(--border); }
+  .lightbox-close{ position:absolute; top:24px; right:28px; width:38px; height:38px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:var(--mono); font-size:18px; cursor:pointer; }
+  .lightbox-close:hover{ border-color:var(--teal); }
+  .lightbox-nav{ position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:var(--mono); font-size:20px; cursor:pointer; }
+  .lightbox-nav:hover{ border-color:var(--teal); }
+  .lightbox-prev{ left:24px; }
+  .lightbox-next{ right:24px; }
+  .lightbox-count{ position:absolute; bottom:22px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+  .modal-box .card-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  /* ---------- Education ---------- */
+  .edu-row{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:14px 0; border-bottom:1px solid var(--border); }
+  .edu-row:last-child{ border-bottom:none; }
+  .edu-row .name{ font-weight:600; font-size:14.5px; }
+  .edu-row .sub{ color:var(--text-muted); font-size:13.5px; }
+  .edu-row .period{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  /* ---------- CV card ---------- */
+  .cv-card{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface-2); padding:24px 26px; max-width:600px; }
+  .cv-card .fname{ font-family:var(--mono); font-size:14px; }
+  .cv-card .fmeta{ font-size:12px; color:var(--text-muted); margin-top:4px; }
+  .cv-note{ font-size:13px; color:var(--text-faint); margin-top:16px; max-width:560px; }
+
+  /* ---------- Certificates ---------- */
+  .cert-card{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface-2); padding:18px 22px; margin-bottom:12px; }
+  .cert-card .name{ font-family:var(--display); font-size:15.5px; font-weight:600; margin-bottom:4px; }
+  .cert-card .issuer{ font-size:13px; color:var(--text-muted); }
+  .cert-card .num{ font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-top:4px; }
+
+  /* ---------- Footer / Kontak ---------- */
+  footer{ border-top:1px solid var(--border); padding:36px 0 60px; font-family:var(--mono); font-size:12.5px; color:var(--text-faint); }
+  footer .contact-row{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+  footer .copyright{ padding-top:20px; border-top:1px solid var(--border); }
+  footer a{ color:var(--text-muted); text-decoration:none; }
+  footer a:hover{ color:var(--teal); }
+
+  @media (max-width:900px){
+    .shell{ flex-direction:column; }
+    .sidebar{ position:sticky; top:0; width:100%; height:auto; flex-direction:row; align-items:center; justify-content:space-between; padding:16px 20px; z-index:30; }
+    .sb-brand{ margin-bottom:0; }
+    .sb-nav{ display:none; }
+    .sb-nav.open{ display:flex; position:absolute; top:60px; left:0; right:0; flex-direction:column; background:var(--surface); padding:10px; border-bottom:1px solid var(--border); }
+    .sb-foot{ display:none; }
+    .menu-toggle{ display:block; background:none; border:1px solid var(--border); color:var(--text); font-family:var(--mono); font-size:12px; padding:8px 12px; border-radius:8px; }
+    .wrap{ padding:0 20px; }
+  }
+
+  @media (max-width:600px){
+    .stat{ flex:1 1 100%; border-right:none; border-bottom:1px solid var(--border); }
+    .stat:last-child{ border-bottom:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div><span class="dot"></span><span class="name">Naufal Fadilah</span></div>
+      <div class="loc">BANDUNG, ID</div>
+    </div>
+
+    <button class="menu-toggle" onclick="document.querySelector('.sb-nav').classList.toggle('open')">MENU ☰</button>
+
+    <nav class="sb-nav">
+      <a href="#profile"><span class="idx">01</span> Profile</a>
+      <a href="#cv"><span class="idx">02</span> CV</a>
+      <a href="#portofolio"><span class="idx">03</span> Portofolio</a>
+      <a href="#sertifikat"><span class="idx">04</span> Sertifikat</a>
+      <a href="#kontak"><span class="idx">05</span> Kontak</a>
+    </nav>
+
+    <div class="sb-foot">
+      <div class="sb-status"><span class="dot"></span> OPEN TO WORK</div>
+      <div class="sb-links">
+        <a href="mailto:naufalfadilah16@gmail.com">✉ Email</a>
+        <a href="https://github.com/naufdlh16" target="_blank" rel="noopener">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/naufdlh" target="_blank" rel="noopener">in LinkedIn</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="wrap">
+
+      <!-- ============ PROFILE ============ -->
+      <section id="profile" class="page active" style="border-top:none;">
+
+        <div class="hero" style="padding-top:0;">
+          <div class="hero-top">
+            <div class="hero-photo"><img src="assets/foto/foto-profil.png" alt="Foto Naufal Fadilah"></div>
+            <div style="flex:1; min-width:240px;">
+              <p class="hero-eyebrow">// PROFIL</p>
+              <h1>Naufal Fadilah</h1>
+              <p class="role-badges">
+                <span class="lead">TEAM LEADER — APPLICATION SUPPORT</span>
+                <span>APPLICATION SUPPORT L1/L2</span>
+                <span>SYSTEM ANALYST</span>
+                <span>DATA ANALYST</span>
+                <span>QA</span>
+                <span>HELPDESK</span>
+              </p>
+            </div>
+          </div>
+          <p class="lede">Mendukung implementasi, pengembangan, dan operasional aplikasi enterprise di sektor Government dan Retail — dari incident handling hingga penerjemahan regulasi pemerintah menjadi kebutuhan sistem.</p>
+
+          <div class="stat-strip">
+            <div class="stat"><div class="val">6+ thn</div><div class="lbl">Application Support</div></div>
+            <div class="stat"><div class="val">L2 / L3</div><div class="lbl">Level Dukungan</div></div>
+            <div class="stat"><div class="val">2 sektor</div><div class="lbl">Government · Retail</div></div>
+            <div class="stat"><div class="val">Team Lead</div><div class="lbl">Peran Terakhir</div></div>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="mailto:naufalfadilah16@gmail.com">Kirim Email</a>
+            <a class="btn" href="https://github.com/naufdlh16" target="_blank" rel="noopener">Lihat GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/naufdlh" target="_blank" rel="noopener">Lihat LinkedIn</a>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <p class="sec-label">// 01 — RIWAYAT TIKET</p>
+          <h2 class="sec-title">Pengalaman Kerja</h2>
+
+          <div class="ticket">
+            <div class="bar"></div>
+            <div class="ticket-body">
+              <div class="ticket-head">
+                <span class="ticket-id">TICKET #2020-02</span>
+                <span class="badge current">PERAN TERAKHIR</span>
+              </div>
+              <h3>Application Support Engineer</h3>
+              <p class="company">PT Mutiara Bintang Abadi (PT ValueStream International Group) — Bandung · Feb 2020 – 2026</p>
+              <ul>
+                <li>Menangani Application Support end-to-end (L2/L3): incident handling, troubleshooting, root cause analysis, hingga koordinasi eskalasi ke tim developer sesuai SLA.</li>
+                <li>Menerjemahkan Perda, Perbup, Perwali, dan PP menjadi kebutuhan sistem — requirement gathering hingga usulan enhancement aplikasi.</li>
+                <li>Menjalankan Functional Testing, UAT, dan Regression Testing di lingkungan staging maupun production.</li>
+                <li>Administrasi database MySQL (query, backup, restore, sinkronisasi) dan Linux Server CentOS (monitoring, log analysis, cronjob automation).</li>
+                <li>Memimpin tim: distribusi pekerjaan, quality control hasil analisis, laporan &amp; rapat mingguan dengan manager.</li>
+                <li>Implementasi aplikasi di instansi pemerintah serta pelatihan operator/administrator pengguna.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Incident Mgmt</span>
+                <span class="tag">System Analysis</span>
+                <span class="tag">UAT</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">CentOS</span>
+                <span class="tag">Leadership</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-compact">
+            <div class="left"><span class="role">Staff Warehouse Logistik</span><span class="company">PT Akur Pratama — Bandung</span></div>
+            <span class="period">OKT 2018 – DES 2019</span>
+          </div>
+
+          <div class="ticket-compact">
+            <div class="left"><span class="role">Staff IT — Project Pendataan Pensiun</span><span class="company">PT TASPEN — Bandung</span></div>
+            <span class="period">JUN 2018</span>
+          </div>
+
+          <div class="ticket-compact">
+            <div class="left"><span class="role">Teknisi Jaringan (PRAKERIN)</span><span class="company">PT Telkom Akses — Bandung</span></div>
+            <span class="period">OKT – DES 2017</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">// 02 — SERVICE CATALOG</p>
+          <h2 class="sec-title">Kompetensi Utama</h2>
+          <div class="cluster-grid">
+            <div class="cluster"><p class="cat">Technical &amp; Application Support</p><p class="items">Application Support (L2/L3) · Incident &amp; Problem Management · Root Cause Analysis · Production Support · User Training</p></div>
+            <div class="cluster"><p class="cat">System Analysis</p><p class="items">Requirement Gathering · Business Process Analysis · Functional Analysis · Government Regulation Analysis</p></div>
+            <div class="cluster"><p class="cat">Software Testing</p><p class="items">Test Planning &amp; Scenario Design · UAT · Regression Testing · Bug Tracking &amp; Verification</p></div>
+            <div class="cluster"><p class="cat">Database</p><p class="items">MySQL Query &amp; Data Analysis · Backup &amp; Restore · Sinkronisasi Database · Data Validation</p></div>
+            <div class="cluster"><p class="cat">Linux &amp; Infrastructure</p><p class="items">CentOS Server · Cronjob Management · Service Monitoring · Log Analysis · IAM (User, Role &amp; Permission)</p></div>
+            <div class="cluster"><p class="cat">API &amp; Development</p><p class="items">REST API · Postman · JSON Validation · PHP (Laravel &amp; Native) · MVC Architecture</p></div>
+            <div class="cluster"><p class="cat">Reporting &amp; Analytics</p><p class="items">Operational Reporting · Data Visualization · Microsoft Power BI</p></div>
+            <div class="cluster"><p class="cat">Leadership &amp; Soft Skills</p><p class="items">Cross-Team Coordination · Problem Solving · Local Tax Expertise · Communication</p></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">// 03 — WORK TOOLS</p>
+          <h2 class="sec-title">Tools</h2>
+          <div class="tools-grid">
+            <span class="tool-pill">Redmine</span>
+            <span class="tool-pill">Postman</span>
+            <span class="tool-pill">Navicat Premium</span>
+            <span class="tool-pill">WinSCP</span>
+            <span class="tool-pill">SecureCRT</span>
+            <span class="tool-pill">VS Code</span>
+            <span class="tool-pill">MySQL</span>
+            <span class="tool-pill">Linux Terminal</span>
+            <span class="tool-pill">Power BI</span>
+            <span class="tool-pill">Git</span>
+            <span class="tool-pill">Google Workspace</span>
+            <span class="tool-pill">Microsoft Office</span>
+          </div>
+        </div>
+
+        <div style="border-bottom:none;">
+          <p class="sec-label">// 04 — RIWAYAT</p>
+          <h2 class="sec-title">Pendidikan &amp; Sertifikat</h2>
+          <div class="edu-row">
+            <div><div class="name">SMKN 4 Bandung</div><div class="sub">Teknik Komputer dan Jaringan</div></div>
+            <div class="period">2015 – 2018</div>
+          </div>
+          <div class="edu-row">
+            <div><div class="name">Sertifikat PRAKERIN</div><div class="sub">PT Telkom Akses</div></div>
+            <div class="period">2017</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CV ============ -->
+      <section id="cv" class="page">
+        <p class="page-eyebrow">// CURRICULUM VITAE</p>
+        <h2 class="sec-title">Unduh CV</h2>
+        <p style="color:var(--text-muted); font-size:15px; max-width:560px; margin:0 0 24px;">
+          Ringkasan pengalaman, kompetensi, dan riwayat peran dalam format PDF — tersedia dalam
+          dua bahasa, siap dibagikan ke tim rekrutmen atau klien.
+        </p>
+
+        <div class="cv-card" style="margin-bottom:14px;">
+          <div>
+            <div class="fname">CV_Naufal_Fadilah_ID.pdf</div>
+            <div class="fmeta">Bahasa Indonesia · PDF</div>
+          </div>
+          <a href="assets/cv/CV_Naufal_Fadilah_ID.pdf" class="btn primary" download>⭳ Download (ID)</a>
+        </div>
+
+        <div class="cv-card">
+          <div>
+            <div class="fname">CV_Naufal_Fadilah_EN.pdf</div>
+            <div class="fmeta">English version · PDF</div>
+          </div>
+          <a href="assets/cv/CV_Naufal_Fadilah_EN.pdf" class="btn primary" download>⭳ Download (EN)</a>
+        </div>
+      </section>
+
+      <!-- ============ PORTOFOLIO ============ -->
+      <section id="portofolio" class="page">
+        <p class="sec-label">// 05 — FEATURED PROJECTS</p>
+        <h2 class="sec-title">Portofolio</h2>
+
+        <div class="project-card" onclick="openProject('redmine')">
+          <p class="cat">Internal Tool</p>
+          <h3>Redmine Vtoken &amp; Weekly Report Dashboard</h3>
+          <p>Dashboard PHP terintegrasi Redmine REST API untuk manajemen assignment tim, kalkulasi poin kerja (vtoken), dan laporan mingguan otomatis — menggantikan proses export CSV manual dengan alur kerja otomatis. Dilengkapi export CSV/Excel, dark mode, dan tren chart.</p>
+          <div class="tag-row"><span class="tag">PHP</span><span class="tag">Redmine REST API</span><span class="tag">Chart.js</span></div>
+          <div class="card-actions">
+            <a class="btn primary" href="https://github.com/naufdlh16/vtoken-redmine-dashboard" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat di GitHub →</a>
+            <button class="btn" onclick="event.stopPropagation(); openProject('redmine')">Lihat Detail</button>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('goldfolio')">
+          <p class="cat">Dashboard · 🚧 In Development</p>
+          <h3>Goldfolio — Aplikasi Nabung Emas</h3>
+          <p>Aplikasi web untuk membantu investor emas fisik (Antam, UBS, Galeri24) mencatat transaksi pembelian, memantau nilai portofolio, menghitung average cost, serta profit/loss berdasarkan harga emas terkini. Dikembangkan sekaligus sebagai bahan penelitian skripsi.</p>
+          <div class="tag-row"><span class="tag">Laravel 13</span><span class="tag">PHP 8.3</span><span class="tag">MySQL 8.4</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span></div>
+          <div class="card-actions">
+            <a class="btn primary" href="https://github.com/naufdlh16/goldfolio" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat di GitHub →</a>
+            <button class="btn" onclick="event.stopPropagation(); openProject('goldfolio')">Lihat Detail</button>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('homeserver')">
+          <p class="cat">Infrastruktur</p>
+          <h3>Home Server Infrastructure</h3>
+          <p>Server rumahan dari laptop bekas menjalankan Debian, akses remote aman via SSH dan Tailscale, di-hosting lewat domain pribadi dengan proteksi Cloudflare.</p>
+          <div class="tag-row"><span class="tag">Debian</span><span class="tag">SSH</span><span class="tag">Tailscale</span><span class="tag">Cloudflare</span></div>
+          <div class="card-actions">
+            <button class="btn" onclick="event.stopPropagation(); openProject('homeserver')">Lihat Detail</button>
+          </div>
+        </div>
+
+        <div class="project-card" style="margin-bottom:0; cursor:default;">
+          <p class="cat">Dokumentasi Teknis</p>
+          <h3>Web Service BPHTB — Integrasi BPN &amp; Pemda Kota Kupang</h3>
+          <p>Dokumentasi teknis web service (JSON, method POST) untuk inquiry data pembayaran BPHTB dari BPN ke Pemkot Kota Kupang — mencakup spesifikasi endpoint, parameter request/response, serta contoh skenario sudah bayar, belum bayar, dan data tidak ditemukan.</p>
+          <div class="tag-row"><span class="tag">JSON API</span><span class="tag">Web Service</span><span class="tag">Dokumentasi Teknis</span></div>
+          <div class="card-actions">
+            <a class="btn primary" href="assets/dokumentasi/Web_Service_BPHTB_Kota_Kupang.pdf" target="_blank">Preview PDF</a>
+            <a class="btn" href="assets/dokumentasi/Web_Service_BPHTB_Kota_Kupang.pdf" download>⭳ Download</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERTIFIKAT ============ -->
+      <section id="sertifikat" class="page">
+        <p class="sec-label">// 06 — CERTIFICATIONS</p>
+        <h2 class="sec-title">Sertifikat</h2>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Sertifikat Kompetensi — Teknik Komputer &amp; Jaringan</div>
+            <div class="issuer">IntiTech / SMKN 4 Bandung · 21 April 2018</div>
+            <div class="num">Nomor: 039/DIR/TIM-SMK4BDG/IV/2018</div>
+          </div>
+          <a href="assets/sertifikat/IntiTech_Sertifikat_Kompetensi.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Surat Keterangan PRAKERIN</div>
+            <div class="issuer">PT Telkom Indonesia (Witel Bandung) · Okt – Des 2017</div>
+            <div class="num">No: C.Tel988/PS 000/WTL-3A520000/2017</div>
+          </div>
+          <a href="assets/sertifikat/Telkom_Sertifikat_Prakerin.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Google Ads</div>
+            <div class="issuer">Baba Studio · 5 Okt 2020</div>
+            <div class="num">No: 04102020-213516-KP-BABA</div>
+          </div>
+          <a href="assets/sertifikat/BabaStudio_Google_Ads.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Microsoft Excel</div>
+            <div class="issuer">Baba Studio · 23 Okt 2020</div>
+            <div class="num">No: 22102020-213516-KP-BABA</div>
+          </div>
+          <a href="assets/sertifikat/BabaStudio_Microsoft_Excel.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Web 3.0 Fundamental</div>
+            <div class="issuer">MySkill · 28 Mar 2024</div>
+            <div class="num">No: MS-28/3/2024-VVcYUCr8QkwuifqO8rJD</div>
+          </div>
+          <a href="assets/sertifikat/MySkill_Web3_Fundamental.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Understanding Data</div>
+            <div class="issuer">MySkill · 20 Jul 2026</div>
+            <div class="num">No: MS-20260720-x3CIdMxKxGaZ2tblqyCN</div>
+          </div>
+          <a href="assets/sertifikat/MySkill_Understanding_Data.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="name">Data Story</div>
+            <div class="issuer">MySkill · 23 Jul 2026</div>
+            <div class="num">No: MS-20260723-sjZo8IVz29i06YaYg7tD</div>
+          </div>
+          <a href="assets/sertifikat/MySkill_Data_Story.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+
+        <div class="cert-card" style="margin-bottom:0;">
+          <div>
+            <div class="name">Data to Insight</div>
+            <div class="issuer">MySkill · 24 Jul 2026</div>
+            <div class="num">No: MS-20260724-PuTFowj04PrOmRZHHntO</div>
+          </div>
+          <a href="assets/sertifikat/MySkill_Data_To_Insight.pdf" target="_blank" class="btn">Lihat Sertifikat</a>
+        </div>
+      </section>
+
+    </div>
+
+    <footer id="kontak" class="page">
+      <div class="wrap">
+        <p class="sec-label">// 07 — HUBUNGI SAYA</p>
+        <h2 class="sec-title" style="font-size:22px;">Kontak</h2>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:naufalfadilah16@gmail.com">Kirim Email</a>
+          <a class="btn" href="https://wa.me/6282115173914" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://github.com/naufdlh16" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/naufdlh" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="copyright">© 2026 Naufal Fadilah — Bandung, Jawa Barat</div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-overlay" id="projectModal" onclick="if(event.target===this) closeProject()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeProject()">✕</button>
+      <p class="modal-cat" id="pmCat"></p>
+      <h3 class="modal-title" id="pmTitle"></h3>
+      <p class="modal-desc" id="pmDesc"></p>
+      <div class="tag-row" id="pmTags"></div>
+      <p class="shots-label">Screenshot</p>
+      <div id="pmShots"></div>
+      <div class="card-actions" id="pmActions"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">‹</button>
+    <img id="lightboxImg" src="" alt="Screenshot">
+    <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">›</button>
+    <div class="lightbox-count" id="lightboxCount"></div>
+  </div>
+
+</div>
+
+<script>
+  let currentShots = [];
+  let currentShotIndex = 0;
+
+  const projectData = {
+    redmine: {
+      cat: 'Internal Tool',
+      title: 'Redmine Vtoken & Weekly Report Dashboard',
+      desc: `Dashboard PHP yang terintegrasi langsung dengan Redmine REST API untuk membantu tim mengelola assignment kerja dan laporan mingguan tanpa proses manual.\n\nSebelumnya laporan mingguan disusun manual dengan export CSV dari Redmine satu per satu, lalu diolah ulang di Excel. Dashboard ini mengotomatisasi seluruh alur itu: menarik data tiket langsung dari Redmine, menghitung poin kerja (vtoken — 1 token = 1 hari kerja, 1 poin = 1 jam), lalu menyajikannya sebagai laporan mingguan siap pakai.\n\nDilengkapi export ke CSV/Excel, tampilan dark mode, dan grafik tren penyelesaian tiket dari waktu ke waktu.`,
+      tags: ['PHP', 'Redmine REST API', 'Chart.js'],
+      github: 'https://github.com/naufdlh16/vtoken-redmine-dashboard',
+      shots: [
+        'assets/screenshots/redmine/01-generator-laporan.png',
+        'assets/screenshots/redmine/02-assignee-management.png',
+        'assets/screenshots/redmine/03-tren-chart.png',
+        'assets/screenshots/redmine/04-detail-breakdown-modal.png',
+        'assets/screenshots/redmine/05-detail-breakdown-daerah.png',
+        'assets/screenshots/redmine/06-ranking-panel.png',
+        'assets/screenshots/redmine/07-rekap-table.png'
+      ]
+    },
+    goldfolio: {
+      cat: 'Dashboard · 🚧 In Development',
+      title: 'Goldfolio — Aplikasi Nabung Emas',
+      desc: `Goldfolio adalah aplikasi web berbasis Laravel yang membantu investor emas fisik (Antam, UBS, Galeri24) mencatat dan memantau portofolio mereka secara terstruktur.\n\nPengguna bisa mencatat setiap transaksi pembelian emas, dan aplikasi akan menghitung average cost serta profit/loss otomatis berdasarkan harga emas terkini. Proyek ini sekaligus dikembangkan sebagai bahan penelitian skripsi, dengan dokumentasi ERD dan sprint planning yang tersusun rapi di repository.\n\nSaat ini masih dalam tahap pengembangan aktif (Sprint 2.5 dari roadmap) — fondasi database dan dokumentasi sudah selesai, fitur autentikasi dan dashboard sedang berjalan.`,
+      tags: ['Laravel 13', 'PHP 8.3', 'MySQL 8.4', 'Tailwind CSS', 'Vite'],
+      github: 'https://github.com/naufdlh16/goldfolio',
+      shots: []
+    },
+    homeserver: {
+      cat: 'Infrastruktur',
+      title: 'Home Server Infrastructure',
+      desc: `Membangun server pribadi di rumah menggunakan laptop bekas yang sudah tidak terpakai, sebagai wadah eksperimen infrastruktur di luar pekerjaan kantor.\n\nLaptop dipasangi Debian sebagai OS server, dengan akses remote yang aman dari luar rumah lewat SSH dan Tailscale (VPN mesh) — tanpa perlu membuka port secara langsung ke internet. Server ini di-hosting lewat domain pribadi dan diproteksi menggunakan Cloudflare untuk keamanan tambahan serta caching.`,
+      tags: ['Debian', 'SSH', 'Tailscale', 'Cloudflare'],
+      github: null,
+      shots: []
+    }
+  };
+
+  function openProject(id){
+    const p = projectData[id];
+    if(!p) return;
+    document.getElementById('pmCat').textContent = p.cat;
+    document.getElementById('pmTitle').textContent = p.title;
+    document.getElementById('pmDesc').textContent = p.desc;
+    document.getElementById('pmTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+    const shotsEl = document.getElementById('pmShots');
+    currentShots = p.shots || [];
+    if(currentShots.length){
+      shotsEl.className = 'shots-grid';
+      shotsEl.innerHTML = currentShots.map((src, i) => `<img src="${src}" alt="${p.title} screenshot" onclick="openLightbox(${i})">`).join('');
+    } else {
+      shotsEl.className = '';
+      shotsEl.innerHTML = '<div class="shots-empty">Screenshot akan segera ditambahkan</div>';
+    }
+
+    const actionsEl = document.getElementById('pmActions');
+    actionsEl.innerHTML = p.github
+      ? `<a class="btn primary" href="${p.github}" target="_blank" rel="noopener">Lihat di GitHub →</a>`
+      : '';
+
+    document.getElementById('projectModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProject(){
+    document.getElementById('projectModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function openLightbox(index){
+    currentShotIndex = index;
+    renderLightbox();
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function navLightbox(dir){
+    currentShotIndex = (currentShotIndex + dir + currentShots.length) % currentShots.length;
+    renderLightbox();
+  }
+
+  function renderLightbox(){
+    document.getElementById('lightboxImg').src = currentShots[currentShotIndex];
+    document.getElementById('lightboxCount').textContent = (currentShotIndex + 1) + ' / ' + currentShots.length;
+    const multi = currentShots.length > 1;
+    document.querySelectorAll('.lightbox-nav').forEach(el => el.style.display = multi ? 'block' : 'none');
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeLightbox(); closeProject(); }
+    if(document.getElementById('lightbox').classList.contains('open')){
+      if(e.key === 'ArrowRight') navLightbox(1);
+      if(e.key === 'ArrowLeft') navLightbox(-1);
+    }
+  });
+
+  const links = document.querySelectorAll('.sb-nav a');
+  const pages = document.querySelectorAll('.page');
+
+  function showPage(id){
+    if(!document.getElementById(id)) id = 'profile';
+    pages.forEach(p => p.classList.toggle('active', p.id === id));
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    window.scrollTo(0, 0);
+    history.replaceState(null, '', '#' + id);
+  }
+
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    showPage(a.getAttribute('href').slice(1));
+    document.querySelector('.sb-nav').classList.remove('open');
+  }));
+
+  showPage((location.hash || '#profile').slice(1));
+</script>
+
+</body>
+</html>
